@@ -184,6 +184,16 @@ figcaption {
   padding-top: 14px;
   font-size: 13px;
 }
+#steps form label {
+  grid-column: 1/-1;
+}
+#steps details {
+  margin: 20px 0;
+  overflow-wrap: anywhere;
+}
+#steps summary {
+  cursor: pointer;
+}
 form {
   display: grid;
   grid-template-columns: 1fr 1.2fr;

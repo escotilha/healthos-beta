@@ -6,7 +6,7 @@
     <meta name="referrer" content="no-referrer" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+      content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action https://health.xurman.com"
     />
     <title data-pt="Primeiros passos com o HealthOS para Mac · Beta privado">Get started with HealthOS for Mac · Private beta</title>
     <meta
@@ -95,6 +95,45 @@
         </figure>
       </section>
       <section id="steps">
+        <h2 lang="en">Install the private beta</h2>
+        <h2 lang="pt-BR">Instale o beta privado</h2>
+        <p lang="en">For Apple silicon Macs with macOS 26.4 or later. Enter only your invitation code. Keep it private. Anyone with it can download this build.</p>
+        <p lang="pt-BR">Para Macs com chip da Apple e macOS 26.4 ou posterior. Digite apenas seu código de convite. Guarde-o em segredo. Quem tiver o código poderá baixar esta versão.</p>
+        <form method="post" action="https://health.xurman.com/download" autocomplete="off">
+          <label><span lang="en">Invitation code</span><span lang="pt-BR">Código de convite</span>
+            <input name="invite" type="password" required minlength="32" maxlength="32" spellcheck="false" autocomplete="off" />
+          </label>
+          <button class="button" type="submit"><span lang="en">Download for Mac</span><span lang="pt-BR">Baixar para Mac</span> ↓</button>
+        </form>
+        <p lang="en"><strong>Apple has not verified this build.</strong> It has no Developer ID signature or Apple notarization. Before opening, run the command below and check that its output matches both this page and your invitation. Stop if anything differs.</p>
+        <p lang="pt-BR"><strong>A Apple não verificou esta versão.</strong> Ela não tem assinatura com Developer ID nem notarização da Apple. Antes de abrir, execute o comando abaixo e confira se o resultado corresponde ao código desta página e do convite. Se houver diferença, pare.</p>
+        <details>
+          <summary><span lang="en">Verify the ZIP in Terminal</span><span lang="pt-BR">Conferir o ZIP no Terminal</span></summary>
+          <p><code>shasum -a 256 ~/Downloads/HealthOS-Beta-1.zip</code></p>
+          <p><code>7b5969180581bd71f6a39123fd9e8534349965ecdf807f5f259ea732f73bfd3e</code></p>
+        </details>
+        <div class="steps">
+          <article>
+            <b>01</b>
+            <h3 lang="en">Move to Applications</h3><h3 lang="pt-BR">Mova para Aplicativos</h3>
+            <p lang="en">In Finder, double-click the ZIP. Move HealthOS to Applications and open it there.</p>
+            <p lang="pt-BR">No Finder, clique duas vezes no ZIP. Mova o HealthOS para Aplicativos e abra o app por lá.</p>
+          </article>
+          <article>
+            <b>02</b>
+            <h3 lang="en">Review the Mac warning</h3><h3 lang="pt-BR">Confira o aviso do Mac</h3>
+            <p lang="en">Only if you trust this download and macOS says it cannot verify the developer, go to System Settings → Privacy &amp; Security → Open Anyway. Confirm for HealthOS only. Stop if macOS reports damage or malware.</p>
+            <p lang="pt-BR">Só se confiar no download e o macOS não puder verificar o desenvolvedor, abra Ajustes do Sistema → Privacidade e Segurança → Abrir Mesmo Assim. Confirme apenas para o HealthOS. Pare se o macOS indicar danos ou malware.</p>
+          </article>
+          <article>
+            <b>03</b>
+            <h3 lang="en">Allow Keychain access</h3><h3 lang="pt-BR">Permita o acesso às Chaves</h3>
+            <p lang="en">If your Mac asks, allow HealthOS to use its library key. Your dashboard opens in your browser on this Mac. Never enter your Mac password on this site.</p>
+            <p lang="pt-BR">Se o Mac pedir, permita que o HealthOS use a chave da biblioteca. O painel abre no navegador deste Mac. Nunca digite a senha do Mac neste site.</p>
+          </article>
+        </div>
+      </section>
+      <section id="setup">
         <h2 lang="en">Set up HealthOS</h2>
         <h2 lang="pt-BR">Configure o HealthOS</h2>
         <div class="steps">
@@ -194,9 +233,7 @@
         <h2 lang="pt-BR">O que fica no seu Mac?</h2>
         <div lang="en">
           <p>
-            <strong>Your records.</strong> HealthOS saves them on your Mac
-            without encrypting the files. Turn on FileVault and use a private
-            macOS login.
+            <strong>Your records.</strong> The encrypted library opens automatically through your Mac’s Keychain. Anyone using your unlocked account could open it. Quit HealthOS from the menu bar to lock it. Closing the tab leaves it open. Use FileVault, keep a separate encrypted backup and safeguard its recovery key. Original files, old copies and exports outside the library have separate protection needs.
           </p>
           <p>
             <strong>Cloud AI is optional and off by default.</strong> If you
@@ -218,9 +255,7 @@
         </div>
         <div lang="pt-BR">
           <p>
-            <strong>Seus registros.</strong> O HealthOS os salva no seu Mac sem
-            criptografar os arquivos. Ative o FileVault e use um login privado
-            do macOS.
+            <strong>Seus registros.</strong> As Chaves do macOS abrem a biblioteca criptografada automaticamente. Quem usar sua conta desbloqueada poderá abri-la. Encerre o HealthOS pela barra de menus para bloqueá-la. Fechar a aba deixa a biblioteca aberta. Ative o FileVault, faça um backup criptografado separado e guarde a chave de recuperação. Proteja também os originais, cópias antigas e exportações fora da biblioteca.
           </p>
           <p>
             <strong>A IA na nuvem é opcional e vem desativada.</strong> Se você
